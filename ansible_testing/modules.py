@@ -187,7 +187,8 @@ class ModuleValidator(Validator):
                 self.errors.append('Interpreter line is not "#!powershell"')
             return
 
-        if not self.text.startswith('#!/usr/bin/python'):
+        if (not self.text.startswith('#!/usr/bin/python') and
+                not self.text.startswith('#!/usr/bin/env python')):
             self.errors.append('Interpreter line is not "#!/usr/bin/python"')
 
     def _check_for_sys_exit(self):
