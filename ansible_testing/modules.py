@@ -149,7 +149,7 @@ class ModuleValidator(Validator):
         self.length = len(self.text.splitlines())
         try:
             self.ast = ast.parse(self.text)
-        except:
+        except BaseException:
             self.ast = None
 
     @property
@@ -511,7 +511,7 @@ class ModuleValidator(Validator):
                                    'is not a valid version number: %r' %
                                    (option, version_added))
                 continue
-            except:
+            except BaseException:
                 # If there is any other exception it should have been caught
                 # in schema validation, so we won't duplicate errors by
                 # listing it again
@@ -644,7 +644,7 @@ def main():
             exit.append(mv.report(args.warnings))
 
         for root, dirs, files in os.walk(module):
-            basedir = root[len(module)+1:].split('/', 1)[0]
+            basedir = root[len(module) + 1:].split('/', 1)[0]
             if basedir in BLACKLIST_DIRS:
                 continue
             for dirname in dirs:
