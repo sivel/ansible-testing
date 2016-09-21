@@ -181,7 +181,7 @@ class ModuleValidator(Validator):
             return False
 
     def _is_new_module(self):
-        if self.name.startswith("_"):
+        if self.name.startswith("_") and not os.path.islink(self.name):
             # This is a deprecated module, so look up the *old* name
             return not module_loader.has_plugin(self.name[1:])
         else:
